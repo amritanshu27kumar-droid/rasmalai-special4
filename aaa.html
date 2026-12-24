@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<div id="lockScreen">
+  <div class="lock-box">
+    <div style="font-size:45px">✦</div>
+    <p>A LITTLE SECRET PLACE MADE FOR</p>
+    <h2>My Aditi</h2>
+    <p>Enter your secret password to unlock your surprise.</p>
+
+    <input type="password" id="password"
+    placeholder="Enter secret password">
+
+    <button onclick="unlockWebsite()">
+      Unlock your surprise
+    </button>
+
+    <p id="error"></p>
+  </div>
+</div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090710">
+<title>For My Aditi ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+background:#090710;color:#fff0f6;
+font-family:Poppins,sans-serif;
+min-height:100vh;overflow-x:hidden;
+}
+
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;
+background:
+radial-gradient(ellipse at 10% 10%,#76264b45,transparent 45%),
+radial-gradient(ellipse at 90% 80%,#55247c40,transparent 45%);
+}
+
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+.star{
+position:absolute;width:2px;height:2px;
+background:#ffc5e0;border-radius:50%;
+animation:twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.1;transform:scale(.7)}
+to{opacity:1;transform:scale(1.6)}
+}
+
+main{
+position:relative;z-index:1;
+max-width:650px;margin:auto;
+padding:35px 21px 65px;
+}
+
+.page{
+display:none;
+min-height:85vh;
+flex-direction:column;
+justify-content:center;
+animation:enter .8s ease;
+}
+
+.page.active{display:flex}
+
+@keyframes enter{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.eyebrow{
+font-size:10px;letter-spacing:4px;
+color:#e9a1c2;text-transform:uppercase;
+text-align:center;
+}
+
+h1,h2,h3,.serif{
+font-family:'Cormorant Garamond',serif;
+}
+
+h1{
+font-size:clamp(60px,14vw,90px);
+font-weight:400;text-align:center;
+line-height:1.05;
+background:linear-gradient(120deg,#fff,#ff91c4,#c4a2ff);
+background-clip:text;-webkit-background-clip:text;
+color:transparent;
+}
+
+h2{
+font-size:clamp(39px,10vw,53px);
+font-weight:400;text-align:center;
+color:#ffb5d5;margin:18px 0 25px;
+}
+
+.hero-heart{
+font-size:58px;text-align:center;
+margin:28px 0;
+filter:drop-shadow(0 0 20px #ff4d9d);
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+50%{transform:scale(1.17)}
+}
+
+.intro{
+text-align:center;color:#d5bfd0;
+font-size:13px;line-height:2.1;
+}
+
+.letter{
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+border:1px solid #eea0c72a;
+border-radius:23px;padding:25px 21px;
+color:#e8d9e4;font-size:13px;
+line-height:2.05;
+box-shadow:0 15px 50px #00000030;
+}
+
+.letter p{margin-bottom:17px}
+.letter p:last-child{margin-bottom:0}
+
+.pink{color:#ffadd0;font-weight:500}
+.lovequote{
+font-family:'Cormorant Garamond',serif;
+font-size:27px;font-style:italic;
+color:#ffc0dc;text-align:center;
+line-height:1.5;margin:25px 5px;
+}
+
+button{
+font-family:Poppins,sans-serif;
+border:1px solid #e77cae80;
+border-radius:50px;
+background:linear-gradient(110deg,#a52c68,#713b85);
+color:white;padding:14px 23px;
+font-size:12px;cursor:pointer;
+box-shadow:0 0 25px #d33b8530;
+transition:.3s;
+}
+
+button:active{transform:scale(.96)}
+
+.navigation{
+display:flex;justify-content:center;
+align-items:center;gap:13px;
+margin-top:28px;
+}
+
+.back{
+background:#ffffff0b;border-color:#ffffff35;
+box-shadow:none;
+}
+
+.progress{
+text-align:center;color:#ad8fa7;
+font-size:10px;letter-spacing:2px;
+margin-top:24px;
+}
+
+.bar{
+width:100%;height:3px;
+background:#ffffff17;border-radius:5px;
+margin-top:10px;overflow:hidden;
+}
+
+.fill{
+height:100%;width:16.66%;
+background:linear-gradient(90deg,#e45a9e,#c39aff);
+transition:.5s;
+}
+
+.christmas{
+background:linear-gradient(150deg,#17332230,#8d263526);
+border:1px solid #b6d8b45c;
+border-radius:23px;padding:25px 20px;
+text-align:center;
+}
+
+.christmas h2{color:#e8e9b7}
+
+.final{
+text-align:center;
+background:linear-gradient(145deg,#ffffff0d,#ffffff04);
+border:1px solid #e8a5cf45;
+border-radius:25px;padding:27px 20px;
+}
+
+.nickname{
+font-family:'Cormorant Garamond',serif;
+font-size:32px;color:#ffacd1;
+margin:17px 0 5px;
+}
+
+.nickname-msg{
+font-size:12px;color:#d8c5d4;
+line-height:1.9;margin-bottom:18px;
+}
+
+footer{
+text-align:center;color:#907b90;
+font-size:10px;margin-top:35px;
+}
+
+.floating{
+position:fixed;bottom:-30px;
+font-size:20px;pointer-events:none;
+z-index:5;animation:float 7s linear forwards;
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(0);opacity:0}
+15%{opacity:.9}
+100%{transform:translateY(-110vh) rotate(45deg);opacity:0}
+}
+#lockScreen{
+position:fixed;
+inset:0;
+z-index:99999;
+background:#090710;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.lock-box{
+width:100%;
+max-width:380px;
+padding:35px 25px;
+text-align:center;
+border:1px solid #eea0c755;
+border-radius:25px;
+background:#1b1020;
+}
+
+.lock-box h2{
+color:#ffafd0;
+font-size:42px;
+margin:20px 0;
+}
+
+.lock-box p{
+color:#d8c3d3;
+font-size:12px;
+line-height:2;
+}
+
+.lock-box input{
+width:100%;
+padding:14px;
+margin:20px 0;
+border-radius:30px;
+border:1px solid #e77cae80;
+background:#ffffff0b;
+color:white;
+text-align:center;
+outline:none;
+}
+
+#error{
+color:#ff8eaf;
+margin-top:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="eyebrow">A little universe made for you</div>
+<div class="hero-heart">❤️</div>
+<h1>Hey Aditi</h1>
+<p class="intro" style="margin-top:23px">
+To the girl who makes my world a little more beautiful<br>
+and my heart a little more stupidly in love.
+<br><br>
+I have something to tell you, jaanu...
+</p>
+<div class="navigation">
+<button onclick="nextPage()">Open your letter 💌</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="eyebrow">A letter from my heart</div>
+<h2>I'm genuinely sorry, jaanu 🥺</h2>
+
+<div class="letter">
+<p>My dearest Aditi ❤️</p>
+
+<p>
+I honestly don't even know where to begin because I know that a simple sorry cannot undo how you have been feeling these past three nights.
+But I still want to try and tell you everything that is in my heart.
+</p>
+
+<p>
+I know I promised you that I would talk to you from 10.
+And for the last three nights I haven't been able to keep that promise.
+I know you must have waited for me.
+Maybe you kept checking your phone.
+Maybe you kept wondering when I would finally come online.
+And I genuinely feel terrible thinking about that.
+</p>
+
+<p>
+The last two days had genuine reasons which were beyond my control.
+But yesterday was different.
+I literally fell asleep at <span class="pink">9:45 PM</span> and woke up at <span class="pink">4:00 AM</span>.
+I didn't even realise when I fell asleep.
+</p>
+
+<p>
+And jaanu I am not saying this to justify myself.
+I am telling you because I want you to know that I wasn't intentionally ignoring you.
+I wasn't avoiding you.
+I wasn't losing interest in talking to you.
+</p>
+
+<p>
+But I understand that from your side all you saw was a promise that wasn't fulfilled.
+And you deserved better communication from me.
+</p>
+
+<p class="pink">
+I'm really really sorry meri jaan.
+I never wanted to make you feel like you were waiting for someone who didn't want to talk to you.
+</p>
+</div>
+
+<div class="navigation">
+<button onclick="nextPage()">Continue ❤️</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="eyebrow">Please read this with your heart</div>
+<h2>You mean everything to me ❤️</h2>
+
+<div class="letter">
+<p>
+Aditi listen to me carefully for a moment.
+</p>
+
+<p>
+I hope you never ever mistake my inability to manage a particular moment for a lack of love for you.
+Because bby you are so much more important to me than you probably realise.
+</p>
+
+<p>
+Tum woh insaan ho jisse baat karne ke liye mujhe kabhi koi reason nahi chahiye.
+I can talk to you about literally anything.
+From the most important things in life to the most random and stupid things imaginable.
+And somehow even the most boring conversation becomes my favourite when it's with you.
+</p>
+
+<p>
+Your voice is special to me.
+Your random stories are special to me.
+Your excitement is special to me.
+Even your complaints and your little nakhre make me smile.
+</p>
+
+<p>
+And please meri jaan never think that you are disturbing me when you want to talk.
+YOU ARE NOT A DISTURBANCE.
+You are someone I genuinely look forward to talking to.
+</p>
+
+<div class="lovequote">
+"Out of all the people in this world my heart still looks for you."
+</div>
+
+<p>
+I love you more than anything.
+More than I can explain through a thousand messages.
+More than these paragraphs can ever capture.
+</p>
+
+<p>
+I don't just want you when everything is happy and perfect.
+I want to understand you when you're angry.
+I want to listen when you're upset.
+I want to make you laugh when your day is terrible.
+I want to be someone with whom you can always be yourself.
+</p>
+
+<p class="pink">
+You are not an option in my free time jaanu.
+You are my favourite person.
+And I want my actions to make you feel that way too.
+</p>
+</div>
+
+<div class="navigation">
+<button onclick="nextPage()">One more page, bby 💗</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="eyebrow">A little promise from your sleepyhead</div>
+<h2>I'll do better, my love 🥹</h2>
+
+<div class="letter">
+<p>
+Meri madam sahiba I know you don't need another paragraph full of promises.
+You need consistency.
+You need to know that when I say something I will genuinely try my best to follow through.
+</p>
+
+<p>
+And that is exactly what I want to work on.
+</p>
+
+<p>
+I will communicate better.
+If I am occupied I will tell you.
+If I am feeling sleepy I will let you know.
+If something unexpected comes up I won't leave you wondering.
+</p>
+
+<p>
+I don't want you to have to ask for basic reassurance.
+I want you to feel secure in the love I have for you.
+</p>
+
+<p>
+And bby one more thing...
+How can anyone get bored of you?
+Have you seen yourself?
+Your cuteness should honestly be illegal.
+The way you manage to look adorable even while being angry at me is a serious problem for my heart. 😭
+</p>
+
+<p>
+I wish I could just pull you into the biggest hug right now.
+Kiss your forehead.
+Hold your hand.
+And tell you that this silly sleepyhead is completely and hopelessly in love with you.
+</p>
+
+<p>
+I know you're angry and I won't force you to stop being angry.
+You have every right to feel what you feel.
+I just hope you'll let me make things right.
+</p>
+
+<p class="pink">
+I love you jaanu.
+Not just when you're happy with me.
+Not just when everything is going perfectly.
+I love you through the difficult moments too. ❤️
+</p>
+</div>
+
+<div class="navigation">
+<button onclick="nextPage()">Something special awaits 🎄</button>
+</div>
+</div>
+
+<!-- PAGE 5: CHRISTMAS -->
+<div class="page" id="page5">
+<div class="eyebrow">A little Christmas wish</div>
+<div class="hero-heart">🎄</div>
+<h2>Merry Christmas, Aditi! ❤️</h2>
+
+<div class="christmas">
+<p style="font-size:35px">🎅🏻 ❄️ 🎁</p>
+
+<div class="lovequote">
+"All I want for Christmas is a little more time with you."
+</div>
+
+<p style="color:#e6dfd2;font-size:13px;line-height:2.1">
+Merry Christmas meri jaanuuu! ❤️
+</p>
+
+<p style="color:#e6dfd2;font-size:13px;line-height:2.1;margin-top:17px">
+I hope your life is always filled with happiness,
+beautiful moments, endless laughter and all the love
+your heart deserves.
+</p>
+
+<p style="color:#e6dfd2;font-size:13px;line-height:2.1;margin-top:17px">
+I wish I could be beside you right now
+sharing Christmas smiles and stealing little moments
+with my favourite girl.
+</p>
+
+<p style="color:#e6dfd2;font-size:13px;line-height:2.1;margin-top:17px">
+May every Christmas bring you more reasons to smile.
+And if I get to be one of those reasons
+I would consider myself the luckiest person ever.
+</p>
+
+<p style="font-size:28px;margin-top:20px">❤️ 🧸 ✨</p>
+</div>
+
+<div class="navigation">
+<button onclick="nextPage()">Your final surprise, jaanu 💝</button>
+</div>
+</div>
+
+<!-- PAGE 6: FINAL LOVE LETTER -->
+<div class="page" id="page6">
+<div class="eyebrow">Just one last thing...</div>
+<div class="hero-heart">💗</div>
+<h2>My favourite girl. Forever.</h2>
+
+<div class="final">
+
+<div class="nickname">My Jaanu ❤️</div>
+<p class="nickname-msg">
+You are my favourite hello and my favourite person to come back to.
+I wish I could hold you close and remind you how loved you are every single day.
+</p>
+
+<div class="nickname">My Bby 🥺</div>
+<p class="nickname-msg">
+You have no idea how much happiness your little messages bring me.
+Even one notification from you can make my entire mood better.
+</p>
+
+<div class="nickname">Madam Sahiba 👑</div>
+<p class="nickname-msg">
+Your royal highness deserves all the love and attention in the world.
+And yes I am officially applying for the lifetime position of your personal pagal admirer. 😭
+</p>
+
+<div class="nickname">My Cutie Patuti 🧸</div>
+<p class="nickname-msg">
+Please keep smiling that beautiful smile.
+I swear your cuteness makes it impossible for me to stay angry at you.
+And those nakhre? Unfortunately I am a permanent fan.
+</p>
+
+<div class="nickname">My Rasmalai 🍬</div>
+<p class="nickname-msg">
+Sweetest girl ever.
+If sweetness were a person it would definitely be you.
+And no I am not sharing my rasmalai with anybody. You're mine to adore. ❤️
+</p>
+
+<div class="lovequote">
+"One girl. A million reasons to smile. And an endless amount of love."
+</div>
+
+<p style="font-size:13px;color:#f0dce9;line-height:2">
+Aditi I love you.
+I love your heart.
+I love your smile.
+I love your silly side.
+I love your angry side.
+I love all the little things that make you YOU.
+</p>
+
+<p style="font-size:14px;color:#ffadd0;line-height:2;margin-top:22px">
+I'm sorry for making you wait.
+I'm sorry for making you upset.
+And I promise to keep trying to become better for us.
+</p>
+
+<div style="font-size:45px;margin-top:22px">🫂❤️♾️</div>
+
+<h2 style="font-size:37px;margin-bottom:8px">
+I LOVE YOU SO MUCH!
+</h2>
+
+<p style="color:#d6b6ca;font-size:12px">
+Forever your sleepyhead. 💗
+</p>
+
+</div>
+
+<div class="navigation">
+<button onclick="celebrate()">Send me a little love 💗</button>
+</div>
+
+<p id="ending" class="intro" style="margin-top:25px"></p>
+</div>
+
+<div class="progress">
+<span id="counter">PAGE 1 OF 6</span>
+<div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<footer>Made with endless love for Aditi ❤️</footer>
+
+</main>
+
+<script>
+let current=1;
+const total=6;
+
+const stars=document.getElementById('stars');
+
+for(let i=0;i<75;i++){
+const s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*4+'s';
+stars.appendChild(s);
+}
+
+function nextPage(){
+if(current>=total)return;
+document.getElementById('page'+current).classList.remove('active');
+current++;
+const next=document.getElementById('page'+current);
+next.classList.add('active');
+document.getElementById('counter').textContent='PAGE '+current+' OF '+total;
+document.getElementById('fill').style.width=(current/total*100)+'%';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function createHeart(){
+const h=document.createElement('div');
+h.className='floating';
+h.textContent=['❤️','💕','💗','✨','💖','🫂'][Math.floor(Math.random()*6)];
+h.style.left=Math.random()*95+'vw';
+h.style.animationDuration=(5+Math.random()*4)+'s';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),9500);
+}
+
+setInterval(createHeart,1200);
+
+function celebrate(){
+document.getElementById('ending').innerHTML=
+'You will always be my favourite person, meri jaanuuu! 🥹❤️<br><br>Sending you a million kisses and the biggest hug ever! 💋🫂';
+
+for(let i=0;i<35;i++){
+setTimeout(createHeart,i*100);
+}
+}
+function unlockWebsite(){
+  const password =
+    document.getElementById("password").value;
+
+  if(password === "OnlyMyAditi"){
+    document.getElementById("lockScreen").style.display="none";
+  }else{
+    document.getElementById("error").textContent =
+    "Wrong password! Try again, jaanu.";
+  }
+}
+
+document.getElementById("password")
+.addEventListener("keydown",function(e){
+  if(e.key === "Enter"){
+    unlockWebsite();
+  }
+});
+</script>
+
+</body>
+</html>
